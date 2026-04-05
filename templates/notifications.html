@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block title %}Notifications{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+  <div class="row justify-content-center">
+    <div class="col-lg-8">
+      <div class="profile-section-card">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+          <h3 class="mb-0"><i class="bi bi-bell"></i> Notifications</h3>
+          {% if notifications %}
+            <a href="{{ url_for('clear_notifications') }}" class="ss-btn-sm btn-danger">
+              <i class="bi bi-trash"></i> Clear All
+            </a>
+          {% endif %}
+        </div>
+
+        {% if notifications %}
+          <div class="notifications-list">
+            {% for notif in notifications %}
+              <div class="notification-item{% if notif.notification_type == 'follow' %} notification-follow{% elif notif.notification_type == 'purchase' %} notification-purchase{% elif notif.notification_type == 'comment' %} notification-comment{% endif %}">
+                <div class="notification-icon">
+                  {% if notif.notification_type == "follow" %}
+                    <i class="bi bi-person-plus"></i>
+                  {% elif notif.notification_type == "purchase" %}
+                    <i class="bi bi-bag-check"></i>
+                  {% elif notif.notification_type == "comment" %}
+                    <i class="bi bi-chat-left-text"></i>
+                  {% else %}
+                    <i class="bi bi-info-circle"></i>
+                  {% endif %}
+                </div>
+                <div class="notification-content">
+                  <p class="notification-message">{{ notif.message }}</p>
+                  <small class="text-muted">{{ notif.created_at.strftime('%d %b %Y, %H:%M') }}</small>
+                </div>
+              </div>
+            {% endfor %}
+          </div>
+        {% else %}
+          <div class="text-center py-5">
+            <i class="bi bi-inbox" style="font-size: 3rem; color: var(--text-muted);"></i>
+            <p class="text-muted mt-3">No notifications yet. Start following people and sharing content!</p>
+          </div>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

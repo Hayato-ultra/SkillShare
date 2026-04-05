@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block title %}Upload Content{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+  <div class="row justify-content-center">
+    <div class="col-lg-6">
+
+      <div class="auth-card">
+        <div class="auth-header">
+          <h2><i class="bi bi-upload"></i> Upload Content</h2>
+          <p>Share your knowledge with the community.</p>
+        </div>
+
+        <form method="POST" action="{{ url_for('upload_content') }}" enctype="multipart/form-data">
+
+          <div class="mb-3">
+            <label class="form-label ss-label">Title</label>
+            <input type="text" name="title" class="form-control ss-input"
+                   placeholder="Enter content title" required/>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label ss-label">Description</label>
+            <textarea name="description" class="form-control ss-input" rows="3"
+                      placeholder="Describe what this content teaches..."></textarea>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label ss-label">Points Required</label>
+            <input type="number" name="points_required" class="form-control ss-input" 
+                   value="100" min="100" max="1000" required/>
+            <div class="form-text">Users need this many points to access your content.</div>
+          </div>
+
+          <div class="mb-4">
+            <label class="form-label ss-label">File</label>
+            <input type="file" name="file" class="form-control ss-input"
+                   accept=".pdf,.mp4,.avi,.mov,.doc,.docx,.txt" required/>
+            <div class="form-text">Supported formats: PDF, Video (MP4, AVI, MOV), Documents</div>
+          </div>
+
+          <div class="d-flex gap-3">
+            <button type="submit" class="btn ss-btn flex-fill">
+              Upload Content <i class="bi bi-upload"></i>
+            </button>
+            <a href="{{ url_for('browse') }}"
+               class="btn ss-btn-outline flex-fill">Cancel</a>
+          </div>
+
+        </form>
+      </div>
+
+    </div>
+  </div>
+</div>
+{% endblock %}

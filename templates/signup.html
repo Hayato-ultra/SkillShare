@@ -1,0 +1,77 @@
+{% extends "base.html" %}
+{% block title %}Sign Up{% endblock %}
+
+{% block content %}
+<div class="auth-page">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-md-6 col-lg-5">
+
+        <div class="auth-card">
+          <div class="auth-header text-center">
+            <div class="auth-icon">📚</div>
+            <h2>Join SkillShare</h2>
+            <p>Create your account and start learning today.</p>
+          </div>
+
+          <form method="POST" action="{{ url_for('signup') }}" novalidate>
+
+            <div class="mb-3">
+              <label class="form-label ss-label">Username</label>
+              <input type="text" name="username" class="form-control ss-input"
+                     placeholder="e.g. johndoe" required
+                     value="{{ request.form.get('username', '') }}"/>
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label ss-label">Email</label>
+              <input type="email" name="email" class="form-control ss-input"
+                     placeholder="you@example.com" required
+                     value="{{ request.form.get('email', '') }}"/>
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label ss-label">Password</label>
+              <div class="input-group">
+                <input type="password" name="password" id="passwordInput"
+                       class="form-control ss-input" placeholder="Min. 6 characters" required/>
+                <button class="btn ss-input-btn" type="button" onclick="togglePassword()">
+                  <i class="bi bi-eye" id="eyeIcon"></i>
+                </button>
+              </div>
+            </div>
+
+            <button type="submit" class="btn ss-btn w-100 mb-3">
+              Create Account <i class="bi bi-arrow-right"></i>
+            </button>
+
+            <p class="text-center auth-switch">
+              Already have an account?
+              <a href="{{ url_for('login') }}">Log in</a>
+            </p>
+
+          </form>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+{% endblock %}
+
+{% block extra_js %}
+<script>
+function togglePassword() {
+  const inp = document.getElementById("passwordInput");
+  const ico = document.getElementById("eyeIcon");
+  if (inp.type === "password") {
+    inp.type = "text";
+    ico.className = "bi bi-eye-slash";
+  } else {
+    inp.type = "password";
+    ico.className = "bi bi-eye";
+  }
+}
+</script>
+{% endblock %}

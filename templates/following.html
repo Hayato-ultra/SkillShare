@@ -1,0 +1,112 @@
+{% extends "base.html" %}
+{% block title %}{{ user.username }} is Following{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+  <div class="row justify-content-center">
+    <div class="col-lg-8">
+      <div class="profile-section-card">
+        <h3 class="mb-4"><i class="bi bi-person-check"></i> {{ user.username }} is Following</h3>
+
+        {% if following %}
+          <div class="users-list">
+            {% for follow_user in following %}
+              <div class="user-item">
+                <div class="user-avatar" style="background: {{ follow_user.avatar_color }}">
+                  {{ follow_user.username[0].upper() }}
+                </div>
+                <div class="user-info">
+                  <a href="{{ url_for('profile', username=follow_user.username) }}" class="user-link">
+                    <strong>{{ follow_user.username }}</strong>
+                  </a>
+                  <div class="user-stats">
+                    <span class="stat-badge">{{ follow_user.points }} points</span>
+                    <span class="stat-badge">{{ follow_user.get_followers_count() }} followers</span>
+                  </div>
+                  {% if follow_user.bio %}
+                    <p class="user-bio">{{ follow_user.bio[:100] }}{% if follow_user.bio|length > 100 %}...{% endif %}</p>
+                  {% endif %}
+                </div>
+              </div>
+            {% endfor %}
+          </div>
+        {% else %}
+          <div class="text-center py-5">
+            <i class="bi bi-person-check" style="font-size: 3rem; color: #ccc;"></i>
+            <p class="text-muted mt-3">{{ user.username }} is not following anyone yet.</p>
+          </div>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+.users-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.user-item {
+  display: flex;
+  gap: 1rem;
+  padding: 1rem;
+  background: #f8f9fa;
+  border-radius: 8px;
+  transition: all 0.3s ease;
+}
+
+.user-item:hover {
+  background: #f0f2f5;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.user-avatar {
+  flex-shrink: 0;
+  width: 50px;
+  height: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  color: white;
+  font-weight: 600;
+  font-size: 1.2rem;
+}
+
+.user-info {
+  flex-grow: 1;
+}
+
+.user-link {
+  text-decoration: none;
+  color: #333;
+}
+
+.user-link:hover {
+  color: #6c63ff;
+}
+
+.user-stats {
+  display: flex;
+  gap: 0.5rem;
+  margin: 0.25rem 0;
+  flex-wrap: wrap;
+}
+
+.stat-badge {
+  font-size: 0.85rem;
+  background: white;
+  padding: 0.2rem 0.5rem;
+  border-radius: 4px;
+  color: #666;
+}
+
+.user-bio {
+  margin: 0.5rem 0 0 0;
+  font-size: 0.9rem;
+  color: #666;
+}
+</style>
+{% endblock %}

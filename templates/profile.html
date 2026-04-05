@@ -1,0 +1,117 @@
+{% extends "base.html" %}
+{% block title %}{{ user.username }}'s Profile{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+  <div class="row g-4">
+
+    <!-- ── LEFT: Profile Card ───────────── -->
+    <div class="col-lg-4">
+      <div class="profile-card">
+        <div class="profile-avatar" style="background:{{ user.avatar_color }}">
+          {{ user.username[0].upper() }}
+        </div>
+        <h3 class="profile-name">{{ user.username }}</h3>
+        <div class="profile-points">
+          <span class="points-badge-lg">⚡ {{ user.points }} Points</span>
+        </div>
+
+        {% if user.bio %}
+          <p class="profile-bio">{{ user.bio }}</p>
+        {% else %}
+          <p class="profile-bio muted">No bio yet.</p>
+        {% endif %}
+
+        <div class="profile-meta">
+          <span><i class="bi bi-calendar3"></i> Joined {{ user.created_at.strftime('%b %Y') }}</span>
+        </div>
+
+        <!-- Follow Stats -->
+        <div class="profile-stats mt-3">
+          <div class="stat-item">
+            <a href="{{ url_for('followers', username=user.username) }}" style="text-decoration: none; color: inherit;">
+              <strong>{{ followers_count }}</strong><br/>
+              <span class="text-muted" style="font-size: 0.85rem;">Followers</span>
+            </a>
+          </div>
+          <div class="stat-item">
+            <a href="{{ url_for('following', username=user.username) }}" style="text-decoration: none; color: inherit;">
+              <strong>{{ following_count }}</strong><br/>
+              <span class="text-muted" style="font-size: 0.85rem;">Following</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="profile-actions mt-3">
+          {% if is_own %}
+            <a href="{{ url_for('edit_profile') }}" class="btn ss-btn w-100 mb-2">
+              <i class="bi bi-pencil"></i> Edit Profile
+            </a>
+            <a href="{{ url_for('upload_content') }}" class="btn ss-btn-outline w-100">
+              <i class="bi bi-upload"></i> Upload Content
+            </a>
+          {% else %}
+            {% if is_following %}
+              <a href="{{ url_for('unfollow_user', username=user.username) }}" class="btn ss-btn-outline w-100 mb-2">
+                <i class="bi bi-check-circle"></i> Following
+              </a>
+            {% else %}
+              <a href="{{ url_for('follow_user', username=user.username) }}" class="btn ss-btn w-100 mb-2">
+                <i class="bi bi-person-plus"></i> Follow
+              </a>
+            {% endif %}
+          {% endif %}
+        </div>
+      </div>
+
+      <!-- Badges -->
+      {% if user_badges %}
+      <div class="profile-section-card mt-4">
+        <h5 class="section-card-title"><i class="bi bi-award"></i> Badges</h5>
+        <div class="badges-grid">
+          {% for ub in user_badges %}
+            <div class="badge-item" title="{{ ub.badge_obj.description }}">
+              <div class="badge-icon">{{ ub.badge_obj.icon }}</div>
+              <div class="badge-name">{{ ub.badge_obj.name }}</div>
+            </div>
+          {% endfor %}
+        </div>
+      </div>
+      {% endif %}
+    </div>
+
+    <!-- ── RIGHT: Content ──────── -->
+    <div class="col-lg-8">
+
+      <!-- Uploaded Content -->
+      <div class="profile-section-card">
+        <h5 class="section-card-title"><i class="bi bi-file-earmark-text"></i> Uploaded Content</h5>
+        {% if content %}
+          <div class="content-list">
+            {% for item in content %}
+              <div class="content-list-item">
+                <div class="content-list-icon">
+                  {{ "📄" if item.content_type == "pdf" else "🎥" if item.content_type == "video" else "📋" }}
+                </div>
+                <div class="content-list-info">
+                  <div class="content-list-title">
+                    <a href="{{ url_for('view_content', content_id=item.id) }}">{{ item.title }}</a>
+                  </div>
+                  <div class="content-list-meta">
+                    {{ item.points_required }} points • {{ item.created_at.strftime('%d %b %Y') }}
+                  </div>
+                  <p class="content-description">{{ item.description[:100] }}{% if item.description|length > 100 %}…{% endif %}</p>
+                </div>
+              </div>
+            {% endfor %}
+          </div>
+        {% else %}
+          <p class="text-muted mb-0">No content uploaded yet.</p>
+        {% endif %}
+      </div>
+
+    </div>
+  </div>
+</div>
+{% endblock %}

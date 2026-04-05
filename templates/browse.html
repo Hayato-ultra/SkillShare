@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+{% block title %}Browse Content{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+
+  <!-- Page Header -->
+  <div class="page-header mb-5">
+    <div class="section-tag">Discover</div>
+    <h2 class="page-title">Browse Content</h2>
+    <p class="page-sub">Find valuable learning materials to enhance your skills.</p>
+  </div>
+
+  <!-- Search Bar -->
+  <form method="GET" action="{{ url_for('browse') }}" class="browse-search mb-5">
+    <div class="row g-2 align-items-center">
+      <div class="col-md-9">
+        <div class="search-input-wrap">
+          <i class="bi bi-search search-icon"></i>
+          <input type="text" name="q" class="form-control ss-input search-input"
+                 placeholder="Search content title or description..."
+                 value="{{ query }}"/>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <button type="submit" class="btn ss-btn w-100">
+          <i class="bi bi-search"></i> Search
+        </button>
+      </div>
+    </div>
+  </form>
+
+  <!-- Results -->
+  <div class="browse-results-header mb-3">
+    <span class="result-count">{{ content|length }} content piece{{ 's' if content|length != 1 }} found</span>
+    {% if query %}
+      <a href="{{ url_for('browse') }}" class="clear-search">
+        <i class="bi bi-x-circle"></i> Clear search
+      </a>
+    {% endif %}
+  </div>
+
+  {% if content %}
+    <div class="row g-4">
+      {% for item in content %}
+      <div class="col-md-6 col-lg-4">
+        <div class="content-card">
+          <div class="content-icon">{{ "📄" if item.content_type == "pdf" else "🎥" if item.content_type == "video" else "📋" }}</div>
+          <h5>{{ item.title }}</h5>
+          <p>{{ item.description[:100] }}{% if item.description|length > 100 %}…{% endif %}</p>
+          <div class="content-meta">
+            <span>By {{ item.uploader.username }}</span>
+            <span class="points-required">{{ item.points_required }} pts</span>
+          </div>
+          <div class="content-actions mt-3">
+            <a href="{{ url_for('view_content', content_id=item.id) }}" class="btn ss-btn-sm">
+              View Details
+            </a>
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  {% else %}
+    <div class="empty-state text-center py-5">
+      <div class="empty-icon">📚</div>
+      <h4>No content found</h4>
+      <p class="text-muted">
+        {% if query %}
+          Try a different search term, or
+          <a href="{{ url_for('browse') }}">browse all content</a>.
+        {% else %}
+          Be the first to upload!
+          <a href="{{ url_for('upload_content') }}">Upload content now</a>.
+        {% endif %}
+      </p>
+    </div>
+  {% endif %}
+
+</div>
+{% endblock %}

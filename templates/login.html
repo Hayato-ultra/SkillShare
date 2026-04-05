@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% block title %}Log In{% endblock %}
+
+{% block content %}
+<div class="auth-page">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-md-6 col-lg-4">
+
+        <div class="auth-card">
+          <div class="auth-header text-center">
+            <div class="auth-icon">📚</div>
+            <h2>Welcome Back</h2>
+            <p>Log in to your SkillShare account.</p>
+          </div>
+
+          <form method="POST" action="{{ url_for('login') }}" novalidate>
+
+            <div class="mb-3">
+              <label class="form-label ss-label">Username</label>
+              <input type="text" name="username" class="form-control ss-input"
+                     placeholder="Your username" required
+                     value="{{ request.form.get('username', '') }}" autofocus/>
+            </div>
+
+            <div class="mb-4">
+              <label class="form-label ss-label">Password</label>
+              <div class="input-group">
+                <input type="password" name="password" id="passwordInput"
+                       class="form-control ss-input" placeholder="Your password" required/>
+                <button class="btn ss-input-btn" type="button" onclick="togglePassword()">
+                  <i class="bi bi-eye" id="eyeIcon"></i>
+                </button>
+              </div>
+            </div>
+
+            <div class="mb-3 text-end">
+              <a href="{{ url_for('forgot_password') }}">Forgot password?</a>
+            </div>
+
+            <button type="submit" class="btn ss-btn w-100 mb-3">
+              Log In <i class="bi bi-arrow-right"></i>
+            </button>
+
+            <p class="text-center auth-switch">
+              Don't have an account?
+              <a href="{{ url_for('signup') }}">Sign up free</a>
+            </p>
+
+          </form>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+function togglePassword() {
+  const inp = document.getElementById("passwordInput");
+  const ico = document.getElementById("eyeIcon");
+  inp.type = inp.type === "password" ? "text" : "password";
+  ico.className = inp.type === "password" ? "bi bi-eye" : "bi bi-eye-slash";
+}
+</script>
+{% endblock %}

@@ -1,0 +1,182 @@
+{% extends "base.html" %}
+{% block title %}Home{% endblock %}
+
+{% block content %}
+
+<!-- ── HERO ──────────────────────────────── -->
+<section class="hero-section">
+  <div class="hero-bg-shapes">
+    <div class="shape shape-1"></div>
+    <div class="shape shape-2"></div>
+    <div class="shape shape-3"></div>
+  </div>
+  <div class="container hero-content">
+    <div class="row align-items-center min-vh-75">
+      <div class="col-lg-6">
+        <div class="hero-tag">🌍 Community Learning Platform</div>
+        <h1 class="hero-title">
+          Share knowledge,<br>
+          <span class="highlight">earn rewards.</span>
+        </h1>
+        <p class="hero-sub">
+          Upload content, access valuable resources, and contribute to the community.
+          Learn, teach, and grow together.
+        </p>
+        <div class="hero-cta">
+          <a href="{{ url_for('signup') }}" class="btn ss-btn ss-btn-lg">
+            Join Free <i class="bi bi-arrow-right"></i>
+          </a>
+          <a href="{{ url_for('browse') }}" class="btn ss-btn-ghost ss-btn-lg">
+            Browse Content
+          </a>
+        </div>
+      </div>
+      <div class="col-lg-6 d-none d-lg-block">
+        <div class="hero-visual">
+          <div class="skill-cards-float">
+            <div class="skill-card-float sc1"><span>🎨</span> Graphic Design</div>
+            <div class="skill-card-float sc2"><span>🎸</span> Guitar</div>
+            <div class="skill-card-float sc3"><span>💻</span> Python</div>
+            <div class="skill-card-float sc4"><span>🍳</span> Cooking</div>
+            <div class="skill-card-float sc5"><span>📷</span> Photography</div>
+            <div class="skill-card-float sc6"><span>🌐</span> Spanish</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── STATS BAR ──────────────────────────── -->
+<section class="stats-bar">
+  <div class="container">
+    <div class="row text-center g-0">
+      <div class="col-4">
+        <div class="stat-item">
+          <div class="stat-num">{{ user_count }}</div>
+          <div class="stat-label">Learners</div>
+        </div>
+      </div>
+      <div class="col-4">
+        <div class="stat-item">
+          <div class="stat-num">{{ content_count }}</div>
+          <div class="stat-label">Content Pieces</div>
+        </div>
+      </div>
+      <div class="col-4">
+        <div class="stat-item">
+          <div class="stat-num">{{ blog_count }}</div>
+          <div class="stat-label">Blog Posts</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── HOW IT WORKS ───────────────────────── -->
+<section class="how-section py-6">
+  <div class="container">
+    <div class="section-header text-center mb-5">
+      <div class="section-tag">Simple Process</div>
+      <h2 class="section-title">How SkillShare Works</h2>
+    </div>
+    <div class="row g-4">
+      <div class="col-md-4">
+        <div class="step-card">
+          <div class="step-icon">�</div>
+          <div class="step-num">01</div>
+          <h4>Upload Content</h4>
+          <p>Share your knowledge by uploading PDFs, videos, or documents. Earn points for contributions.</p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="step-card">
+          <div class="step-icon">🔍</div>
+          <div class="step-num">02</div>
+          <h4>Browse & Learn</h4>
+          <p>Explore available content and purchase access with your earned points.</p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="step-card">
+          <div class="step-icon">📖</div>
+          <div class="step-num">03</div>
+          <h4>Read & Engage</h4>
+          <p>Access free blog posts, comment, and engage with the learning community.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── RECENT CONTENT ─────────────────────── -->
+{% if recent_content %}
+<section class="skills-cloud py-5">
+  <div class="container">
+    <div class="section-header text-center mb-4">
+      <div class="section-tag">Latest</div>
+      <h2 class="section-title">Recent Content</h2>
+    </div>
+    <div class="row g-4">
+      {% for item in recent_content %}
+      <div class="col-md-4">
+        <div class="content-card">
+          <div class="content-icon">{{ "📄" if item.content_type == "pdf" else "🎥" if item.content_type == "video" else "📋" }}</div>
+          <h5>{{ item.title }}</h5>
+          <p>{{ item.description[:100] }}...</p>
+          <div class="content-meta">
+            <span>By {{ item.uploader.username }}</span>
+            <span class="points-required">{{ item.points_required }} pts</span>
+          </div>
+          <a href="{{ url_for('view_content', content_id=item.id) }}" class="btn ss-btn-sm">View</a>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+<!-- ── TOP USERS ──────────────────────────── -->
+{% if top_users %}
+<section class="top-users-section py-6">
+  <div class="container">
+    <div class="section-header text-center mb-5">
+      <div class="section-tag">Leaderboard</div>
+      <h2 class="section-title">Top Contributors</h2>
+    </div>
+    <div class="row g-4 justify-content-center">
+      {% for user in top_users %}
+      <div class="col-md-4">
+        <div class="top-user-card">
+          <div class="top-user-rank">#{{ loop.index }}</div>
+          <div class="avatar-lg" style="background:{{ user.avatar_color }}">
+            {{ user.username[0].upper() }}
+          </div>
+          <h5>{{ user.username }}</h5>
+          <div class="points-badge">⚡ {{ user.points }} pts</div>
+          <a href="{{ url_for('profile', username=user.username) }}" class="btn ss-btn-sm mt-3">
+            View Profile
+          </a>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+<!-- ── CTA ────────────────────────────────── -->
+<section class="cta-section py-6">
+  <div class="container">
+    <div class="cta-card text-center">
+      <h2>Ready to start learning?</h2>
+      <p>Join the community of learners and teachers sharing knowledge.</p>
+      <a href="{{ url_for('signup') }}" class="btn ss-btn ss-btn-lg mt-3">
+        Create Free Account <i class="bi bi-arrow-right"></i>
+      </a>
+    </div>
+  </div>
+</section>
+
+{% endblock %}

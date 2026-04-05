@@ -1,0 +1,131 @@
+{% extends "base.html" %}
+{% block title %}Leaderboard{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+
+  <div class="page-header text-center mb-5">
+    <div class="section-tag">Rankings</div>
+    <h2 class="page-title">🏆 Leaderboard</h2>
+    <p class="page-sub">Top community members ranked by points earned.</p>
+  </div>
+
+  <!-- Your Rank -->
+  <div class="your-rank-card mb-5 text-center">
+    <div class="your-rank-label">Your Rank</div>
+    <div class="your-rank-num">#{{ user_rank }}</div>
+    <div class="your-rank-points">⚡ {{ current_user.points }} points</div>
+  </div>
+
+  <!-- Top 3 Podium -->
+  {% if top_users|length >= 3 %}
+  <div class="podium mb-5">
+    <!-- 2nd -->
+    <div class="podium-slot podium-2">
+      <div class="podium-avatar" style="background:{{ top_users[1].avatar_color }}">
+        {{ top_users[1].username[0].upper() }}
+      </div>
+      <div class="podium-name">
+        <a href="{{ url_for('profile', username=top_users[1].username) }}">{{ top_users[1].username }}</a>
+      </div>
+      <div class="podium-pts">{{ top_users[1].points }} pts</div>
+      <div class="podium-bar pb-2">
+        <div class="podium-rank-badge">2</div>
+      </div>
+    </div>
+
+    <!-- 1st -->
+    <div class="podium-slot podium-1">
+      <div class="podium-crown">👑</div>
+      <div class="podium-avatar" style="background:{{ top_users[0].avatar_color }}">
+        {{ top_users[0].username[0].upper() }}
+      </div>
+      <div class="podium-name">
+        <a href="{{ url_for('profile', username=top_users[0].username) }}">{{ top_users[0].username }}</a>
+      </div>
+      <div class="podium-pts">{{ top_users[0].points }} pts</div>
+      <div class="podium-bar pb-1">
+        <div class="podium-rank-badge gold">1</div>
+      </div>
+    </div>
+
+    <!-- 3rd -->
+    <div class="podium-slot podium-3">
+      <div class="podium-avatar" style="background:{{ top_users[2].avatar_color }}">
+        {{ top_users[2].username[0].upper() }}
+      </div>
+      <div class="podium-name">
+        <a href="{{ url_for('profile', username=top_users[2].username) }}">{{ top_users[2].username }}</a>
+      </div>
+      <div class="podium-pts">{{ top_users[2].points }} pts</div>
+      <div class="podium-bar pb-3">
+        <div class="podium-rank-badge bronze">3</div>
+      </div>
+    </div>
+  </div>
+  {% endif %}
+
+  <!-- Full Table -->
+  <div class="leaderboard-table">
+    {% for user in top_users %}
+      <div class="lb-row {% if user.id == current_user.id %}lb-row-me{% endif %}">
+
+        <div class="lb-rank">
+          {% if loop.index == 1 %}🥇
+          {% elif loop.index == 2 %}🥈
+          {% elif loop.index == 3 %}🥉
+          {% else %}#{{ loop.index }}{% endif %}
+        </div>
+
+        <div class="avatar-sm" style="background:{{ user.avatar_color }}">
+          {{ user.username[0].upper() }}
+        </div>
+
+        <div class="lb-user-info">
+          <a href="{{ url_for('profile', username=user.username) }}" class="lb-username">
+            {{ user.username }}
+            {% if user.id == current_user.id %}<span class="lb-you-tag">You</span>{% endif %}
+          </a>
+          <div class="lb-skills">
+            {% for skill in user.get_skills_offered_list()[:2] %}
+              <span class="skill-pill skill-sm">{{ skill }}</span>
+            {% endfor %}
+          </div>
+        </div>
+
+        <div class="lb-points ms-auto">
+          <div class="lb-points-num">{{ user.points }}</div>
+          <div class="lb-points-label">points</div>
+        </div>
+
+        <div class="lb-badges">
+          {% for ub in user.badges[:3] %}
+            <span title="{{ ub.badge_obj.name }}">{{ ub.badge_obj.icon }}</span>
+          {% endfor %}
+        </div>
+
+      </div>
+    {% endfor %}
+  </div>
+
+  <!-- How to earn points -->
+  <div class="points-guide mt-5">
+    <h5 class="section-card-title mb-3">⚡ How to Earn Points</h5>
+    <div class="row g-3">
+      <div class="col-md-4">
+        <div class="points-item">
+          <span class="points-action">📤 Upload Content</span>
+          <span class="points-value">+100 pts per upload</span>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="points-item">
+          <span class="points-action">🏅 Earn Badges</span>
+          <span class="points-value">Milestone rewards</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+{% endblock %}

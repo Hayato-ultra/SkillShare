@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block title %}Edit Profile{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+  <div class="row justify-content-center">
+    <div class="col-lg-6">
+
+      <div class="auth-card">
+        <div class="auth-header">
+          <h2><i class="bi bi-pencil-square"></i> Edit Profile</h2>
+          <p>Update your information.</p>
+        </div>
+
+        <form method="POST" action="{{ url_for('edit_profile') }}">
+
+          <div class="mb-3">
+            <label class="form-label ss-label">Bio</label>
+            <textarea name="bio" class="form-control ss-input" rows="3"
+                      placeholder="Tell the community about yourself...">{{ current_user.bio }}</textarea>
+          </div>
+
+          <hr class="my-4"/>
+
+          <h6 class="ss-label mb-3">Change Password (leave blank to keep current)</h6>
+
+          <div class="mb-4">
+            <label class="form-label ss-label">New Password</label>
+            <input type="password" name="new_password" class="form-control ss-input"
+                   placeholder="Min. 6 characters"/>
+          </div>
+
+          <div class="d-flex gap-3">
+            <button type="submit" class="btn ss-btn flex-fill">
+              Save Changes <i class="bi bi-check-lg"></i>
+            </button>
+            <a href="{{ url_for('profile', username=current_user.username) }}"
+               class="btn ss-btn-outline flex-fill">Cancel</a>
+          </div>
+
+        </form>
+      </div>
+
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,91 @@
+{% extends "base.html" %}
+{% block title %}{{ content.title }}{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+  <div class="row g-4">
+
+    <!-- Content Details -->
+    <div class="col-lg-8">
+      <div class="content-detail-card">
+        <div class="content-header">
+          <div class="content-icon-large">{{ "📄" if content.content_type == "pdf" else "🎥" if content.content_type == "video" else "📋" }}</div>
+          <div class="content-info">
+            <h1>{{ content.title }}</h1>
+            <p class="content-meta">
+              By <a href="{{ url_for('profile', username=content.uploader.username) }}">{{ content.uploader.username }}</a> •
+              {{ content.created_at.strftime('%d %b %Y') }} •
+              {{ content.content_type|title }}
+            </p>
+          </div>
+        </div>
+
+        <div class="content-description">
+          <h5>Description</h5>
+          <p>{{ content.description or "No description provided." }}</p>
+        </div>
+
+        {% if can_access %}
+          <div class="content-access">
+            <h5>Access Content</h5>
+            {% if purchased %}
+              <p class="text-success"><i class="bi bi-check-circle"></i> You have purchased this content.</p>
+              <a href="{{ url_for('download_content', content_id=content.id) }}" class="btn ss-btn">
+                <i class="bi bi-download"></i> Download
+              </a>
+            {% else %}
+              <p class="text-info"><i class="bi bi-info-circle"></i> This is your uploaded content.</p>
+              <a href="{{ url_for('download_content', content_id=content.id) }}" class="btn ss-btn">
+                <i class="bi bi-download"></i> Download
+              </a>
+            {% endif %}
+          </div>
+        {% else %}
+          <div class="content-purchase">
+            <h5>Purchase Access</h5>
+            <div class="purchase-info">
+              <div class="points-cost">
+                <span class="cost-amount">{{ content.points_required }}</span>
+                <span class="cost-label">points required</span>
+              </div>
+              <p>You have <strong>{{ current_user.points }}</strong> points available.</p>
+            </div>
+            {% if current_user.points >= content.points_required %}
+              <a href="{{ url_for('purchase_content', content_id=content.id) }}" class="btn ss-btn">
+                <i class="bi bi-cart-plus"></i> Purchase for {{ content.points_required }} Points
+              </a>
+            {% else %}
+              <p class="text-warning">You don't have enough points to purchase this content.</p>
+              <a href="{{ url_for('upload_content') }}" class="btn ss-btn-outline">
+                <i class="bi bi-upload"></i> Upload Content to Earn Points
+              </a>
+            {% endif %}
+          </div>
+        {% endif %}
+      </div>
+    </div>
+
+    <!-- Sidebar -->
+    <div class="col-lg-4">
+      <div class="profile-card">
+        <h5>About the Author</h5>
+        <div class="profile-avatar" style="background:{{ content.uploader.avatar_color }}">
+          {{ content.uploader.username[0].upper() }}
+        </div>
+        <h6>{{ content.uploader.username }}</h6>
+        <div class="profile-points">
+          <span class="points-badge">⚡ {{ content.uploader.points }} Points</span>
+          <p> </p>
+        </div>
+        {% if content.uploader.bio %}
+          <p class="profile-bio">{{ content.uploader.bio }}</p>
+        {% endif %}
+        <a href="{{ url_for('profile', username=content.uploader.username) }}" class="btn ss-btn-sm w-100">
+          View Profile
+        </a>
+      </div>
+    </div>
+
+  </div>
+</div>
+{% endblock %}

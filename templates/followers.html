@@ -1,0 +1,117 @@
+{% extends "base.html" %}
+{% block title %}{{ user.username }}'s Followers{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+  <div class="row justify-content-center">
+    <div class="col-lg-8">
+      <div class="profile-section-card">
+        <h3 class="mb-4"><i class="bi bi-people"></i> Followers of {{ user.username }}</h3>
+
+        {% if followers %}
+          <div class="users-list">
+            {% for follower in followers %}
+              <div class="user-item">
+                <div class="user-avatar" style="background: {{ follower.avatar_color }}">
+                  {{ follower.username[0].upper() }}
+                </div>
+                <div class="user-info">
+                  <a href="{{ url_for('profile', username=follower.username) }}" class="user-link">
+                    <strong>{{ follower.username }}</strong>
+                  </a>
+                  <div class="user-stats">
+                    <span class="stat-badge">{{ follower.points }} points</span>
+                    <span class="stat-badge">{{ follower.get_followers_count() }} followers</span>
+                  </div>
+                  {% if follower.bio %}
+                    <p class="user-bio">{{ follower.bio[:100] }}{% if follower.bio|length > 100 %}...{% endif %}</p>
+                  {% endif %}
+                </div>
+              </div>
+            {% endfor %}
+          </div>
+        {% else %}
+          <div class="text-center py-5">
+            <i class="bi bi-people" style="font-size: 3rem; color: #ccc;"></i>
+            <p class="text-muted mt-3">{{ user.username }} has no followers yet.</p>
+            {% if current_user.username != user.username %}
+              <a href="{{ url_for('follow_user', username=user.username) }}" class="btn ss-btn mt-3">
+                <i class="bi bi-person-plus"></i> Follow {{ user.username }}
+              </a>
+            {% endif %}
+          </div>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+.users-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.user-item {
+  display: flex;
+  gap: 1rem;
+  padding: 1rem;
+  background: #f8f9fa;
+  border-radius: 8px;
+  transition: all 0.3s ease;
+}
+
+.user-item:hover {
+  background: #f0f2f5;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.user-avatar {
+  flex-shrink: 0;
+  width: 50px;
+  height: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  color: white;
+  font-weight: 600;
+  font-size: 1.2rem;
+}
+
+.user-info {
+  flex-grow: 1;
+}
+
+.user-link {
+  text-decoration: none;
+  color: #333;
+}
+
+.user-link:hover {
+  color: #6c63ff;
+}
+
+.user-stats {
+  display: flex;
+  gap: 0.5rem;
+  margin: 0.25rem 0;
+  flex-wrap: wrap;
+}
+
+.stat-badge {
+  font-size: 0.85rem;
+  background: white;
+  padding: 0.2rem 0.5rem;
+  border-radius: 4px;
+  color: #666;
+}
+
+.user-bio {
+  margin: 0.5rem 0 0 0;
+  font-size: 0.9rem;
+  color: #666;
+}
+</style>
+{% endblock %}
